@@ -1,0 +1,7 @@
+#pub {padding: 5px; border-width: 2px; border-style: none; background-color: #fff; font-size: 1.1em; line-height: 1.1em; margin-top: 5px; margin-right: 1%; margin-bottom: 5px; vertical-align: middle;}
+#pub a{font-weight: bold; color: #09434e;} 
+#pub name{font-weight: bold; color: #09434e;} 
+#pub journal{font-style: italic;} 
+#pub links{ font-weight: bold; color: black; vertical-align: bottom;} 
+#pub links a{ font-weight: bold; color: maroon; font-style: italic;} 
+#pub img{height: 4em; align: right; padding-right: 3px;}
