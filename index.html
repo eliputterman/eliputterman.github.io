@@ -1,240 +1,588 @@
 <!DOCTYPE html>
-<!--
-    Plain-Academic by Vasilios Mavroudis
-    Released under the Simplified BSD License/FreeBSD (2-clause) License.
-    https://github.com/mavroudisv/plain-academic
--->
-
 <html lang="en">
 <head>
-  <title>Eli Putterman</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
-  <link href='https://fonts.googleapis.com/css?family=Oswald:700' rel='stylesheet' type='text/css'>
+  <title>Eli Putterman</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for math in publication titles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+          });"></script>
+
+  <style>
+    :root {
+      --bg: #fcfcfb;
+      --surface: #ffffff;
+      --text: #1c242b;
+      --text-muted: #52606d;
+      --accent: #1d4e89;
+      --accent-hover: #143660;
+      --accent-soft: #eef4fa;
+      --border: #e4e7eb;
+      --serif: 'Source Serif 4', Georgia, Cambria, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(252, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-brand {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .site-brand:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Hero / Bio Section */
+    .profile {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    .profile-info h1 {
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .profile-bio p {
+      margin: 0 0 0.9rem;
+    }
+
+    .profile-meta {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem 1.5rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-value {
+      color: var(--text);
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      border-radius: 999px;
+    }
+
+    .pill-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Publications */
+    .publications-section {
+      padding-top: 2.75rem;
+    }
+
+    .publications-section h2 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 1.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .pub-group {
+      margin-bottom: 2.5rem;
+    }
+
+    .pub-group h3 {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .pub-item {
+      padding-left: 1rem;
+      border-left: 2px solid var(--border);
+      transition: border-color 0.15s ease;
+    }
+
+    .pub-item:hover {
+      border-left-color: var(--accent);
+    }
+
+    .pub-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .pub-title a {
+      color: var(--text);
+    }
+
+    .pub-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .pub-authors {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .pub-venue {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .pub-venue em {
+      color: var(--text);
+    }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .pub-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    .pub-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .profile {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .profile-photo {
+        max-width: 190px;
+      }
+
+      .profile-info h1 {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="index.html">Eli Putterman</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="cv_cur.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<!-- Navigation -->
-	<nav class="navbar navbar-inverse navbar-static-top" role="navigation">
-	  <div class="container">
-		<div class="navbar-header">
-		  <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-						<span class="sr-only">Toggle navigation</span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-					</button>
-		</div>
+  <main class="container">
+    <!-- Profile / Bio -->
+    <section id="about" class="profile">
+      <img class="profile-photo" src="photo.jpg" alt="Portrait of Eli Putterman">
 
-		<!-- Collect the nav links, forms, and other content for toggling -->
-		<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-		  <ul class="nav navbar-nav">
-				  <li><a href="index.html">Home</a></li>
-<!--				  <li><a href="#">Projects</a></li> -->
-				  <li><a href="#publications">Publications</a></li> 
-				  <li><a href="cv_cur.pdf">CV</a></li> 
-		  </ul>
-		</div>
-	  </div>
-	</nav>
-  
-  <!-- Page Content -->
-    <div class="container">
+      <div class="profile-info">
+        <h1>Eli Putterman</h1>
+        <p class="profile-subtitle">CNRS Postdoctoral Researcher · IMJ-PRG, Paris</p>
 
-        <div class="row">
-
-            <!-- Entries Column -->
-            <div class="col-md-8" style="height: 100vh;">
-                
-                <!-- Main Image -->
-                <img class="img-responsive" src="photo.jpg" alt=""><br>
-                
-                <div style="margin-top:3%; text-align:justify;">                
-					<p>Welcome! I am a CNRS postdoc in the Analyse Fonctionnelle team at the Institut de Mathématiques de Jussieu-Paris Rive Gauche, advised by Dr. <a href="https://www.alexandroseskenazis.com/">Alexandros Eskenazis</a>.</p>
-					
-					<p>I do research in various areas of convex geometry and closely related areas of math, and have also worked on topics in statistical learning theory where convexity plays a major role.</p>
-                </div>
-            </div>
-
-            <!-- Contact Info on the Sidebar -->
-            <div class="col-md-4">
-                <div style="font-family: 'Oswald', sans-serif; font-size: 32px;"><b>Eli Putterman</b></div><br>
-                <p><b>putterman at imj-prg.fr</b><br>
-                <p><br>
-                Institut de Mathématiques de Jussieu-Paris Rive Gauche<br>
-                4 place Jussieu, 75252 Paris Cedex 05
-                </p>
-            </div>
-            
-            
-            <!-- Links on the Sidebar -->
-            <div class="col-md-4" style="margin-top:2%">
-              <dd><a href="https://scholar.google.com/citations?user=Z5oez_gAAAAJ&hl=en&inst=2457744612629960019">Google Scholar</a></dd> 
-              <dd><a href="https://arxiv.org/search/?query=eli+putterman&searchtype=all">arXiv</a></dd>
-            </div>
-            
-            
-            <!-- Publications -->
-            <link href="pub.css" rel="stylesheet">
-            <div class="col-md-8" style="height: 100vh;">    
-                <h2 id="publications">Publications</h2>
-                
-<h3>Submitted preprints</h3>
-<div id="pub" class="pub filterable ">
-<a href="https://arxiv.org/abs/2610.04527"><name> The equality case in Godbersen's inequality and its generalizations </name><br>
-</a>
-<authors> Omer  Friedland, Eli  Putterman,  and Maud  Szusterman</authors>,
- (2026)<div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://arxiv.org/abs/2608.08472"><name> Sharp stability for the (B)-theorem </name><br>
-</a>
-<authors> Eli  Putterman</authors>
- (2026)<div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://arxiv.org/abs/2503.06191"><name> On the polar of Schneider's difference body </name><br>
-</a>
-<authors> Julián  Haddad, Dylan  Langharst, Galyna V. Livshyts,  and Eli  Putterman</authors>
- (2025)<div style="clear:both"></div>
-
-</div>
-
-<h3>Refereed Journal Articles</h3>
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.1090/proc/17428"><name> On unbalanced difference bodies and Godbersen's conjecture </name><br>
-</a>
-<authors> Shiri  Artstein-Avidan  and Eli  Putterman</authors>,
-<journal> Proceedings of the American Mathematical Society</journal>, 153 (2025)<br>
-<links>  | <a href="http://arxiv.org/abs/2412.05308">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://arxiv.org/abs/arXiv:2305.00479"><name> On the mth-order weighted projection body operator and related inequalities </name><br>
-</a>
-<authors> Dylan  Langharst, Eli  Putterman, Michael  Roysdon,  and Deping  Ye</authors>,
-<journal> Pure and Applied Functional Analysis</journal>, 10(5):1323--1353 (2025)<br>
-<links>  | <a href="http://arxiv.org/abs/2305.00479">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.1016/j.jfa.2024.110722"><name> Higher-order $L^p$ isoperimetric and Sobolev Inequalities </name><br>
-</a>
-<authors> Julián  Haddad, Dylan  Langharst, Eli  Putterman, Michael  Roysdon,  and Deping  Ye</authors>,
-<journal> Journal of Functional Analysis</journal>, 288(2):110722 (2025)<br>
-<links>  | <a href="http://arxiv.org/abs/arXiv:2305.17648">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.1007/s00208-025-03271-x"><name> Affine isoperimetric inequalities for higher-order projection and centroid bodies </name><br>
-</a>
-<authors> Julián  Haddad, Dylan  Langharst, Eli  Putterman, Michael  Roysdon,  and Deping  Ye</authors>,
-<journal> Mathematische Annalen</journal>, 393 (2025)<br>
-<links>  | <a href="http://arxiv.org/abs/2304.07859">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.1512/iumj.2025.74.60124"><name> Weighted Berwald's inequality </name><br>
-</a>
-<authors> Dylan  Langharst  and Eli  Putterman</authors>,
-<journal> Indiana Univ. Math. J.</journal>, 74 (2025)<br>
-<links>  | <a href="http://arxiv.org/abs/2210.04438">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.5802/afst.1759"><name> Spectral monotonicity under Gaussian convolution </name><br>
-</a>
-<authors> Bo'az  Klartag  and Eli  Putterman</authors>,
-<journal> Annales de la Facult{\'e} des sciences de Toulouse: Math{\'e}matiques, Serie 6</journal>, 32(9):939--967 (2023)<br>
-<links>  | <a href="http://arxiv.org/abs/2107:09496">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.1007/s44007-022-00031-0"><name> Some new positions of maximal volume of convex bodies </name><br>
-</a>
-<authors> Shiri  Artstein-Avidan  and Eli  Putterman</authors>,
-<journal> La Matematica</journal>, 1(4):765--808 (2022)<br>
-<links>  | <a href="http://arxiv.org/abs/2112:02525">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://doi.org/10.1016/j.jfa.2021.108956"><name> Equivalence of the local and global versions of the $L^p$-Brunn-Minkowski inequality </name><br>
-</a>
-<authors> Eli  Putterman</authors>,
-<journal> Journal of Functional Analysis</journal>, 280(9):108956 (2021)<br>
-<links>  | <a href="http://arxiv.org/abs/1909.03729">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<h3>Conference Proceedings</h3>
-<div id="pub" class="pub filterable ">
-<a href="https://openreview.net/forum?id=4KV2xLeqPN"><name> On the variance, admissibility, and stability of empirical risk minimization </name><br>
-</a>
-<authors> Gil  Kur, Eli  Putterman,  and Alexander  Rakhlin</authors>,
-<journal> Advances in Neural Information Processing Systems</journal>in Thirty-seventh Conference on Neural Information Processing Systems. (2023)<br>
-<links>  | <a href="http://arxiv.org/abs/2305.18508">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://proceedings.mlr.press/v178/kur22a.html"><name> An Efficient Minimax Optimal Estimator For Multivariate Convex Regression </name><br>
-</a>
-<authors> Gil  Kur  and Eli  Putterman</authors>,
-in Proceedings of Thirty Fifth Conference on Learning Theory. (2022)<br>
-<links>  | <a href="http://arxiv.org/abs/2205.03368">arXiv version</a> |</links><div style="clear:both"></div>
-
-</div>
-
-<h3>Theses</h3>
-<div id="pub" class="pub filterable ">
-<a href="https://tau.primo.exlibrisgroup.com/permalink/972TAU_INST/5i0q6a/alma9934050578804146"><name> Spectral methods in asymptotic geometric analysis </name><br>
-</a>
-<authors> Eli  Putterman</authors>,
- PhD thesis, Tel Aviv University (2026)<div style="clear:both"></div>
-
-</div>
-
-<div id="pub" class="pub filterable ">
-<a href="https://tau.primo.exlibrisgroup.com/permalink/972TAU_INST/5i0q6a/alma9933213895704146"><name> Local methods in convex geometry </name><br>
-</a>
-<authors> Eli  Putterman</authors>,
- MSc thesis, Tel Aviv University (2020)<div style="clear:both"></div>
-
-</div>
-
-
-
-
-            </div>
-
-
-            </div>
-
-            
+        <div class="profile-bio">
+          <p>
+            Welcome! I am a CNRS postdoc in the Analyse Fonctionnelle team at the
+            Institut de Mathématiques de Jussieu–Paris Rive Gauche, advised by
+            Dr. <a href="https://www.alexandroseskenazis.com/">Alexandros Eskenazis</a>.
+          </p>
+          <p>
+            I do research in various areas of convex geometry and closely related areas of
+            mathematics, and have also worked on topics in statistical learning theory where
+            convexity plays a major role.
+          </p>
         </div>
 
+        <div class="profile-links">
+          <a class="pill-link" href="cv_cur.pdf">Curriculum Vitae</a>
+          <a class="pill-link" href="https://scholar.google.com/citations?user=Z5oez_gAAAAJ&hl=en&inst=2457744612629960019">Google Scholar</a>
+          <a class="pill-link" href="https://arxiv.org/search/?query=eli+putterman&searchtype=all">arXiv</a>
+        </div>
 
-    </div>
-    <!-- /.container -->
-    
-    <!-- Other people may like it too! -->
-    <a style="color:#b5bec9;font-size:0.8em; float:right;" href="https://github.com/mavroudisv/plain-academic">Plain Academic</a> 
-    
+        <div class="profile-meta">
+          <div>
+            <span class="meta-label">Email</span>
+            <span class="meta-value">putterman at imj-prg.fr</span>
+          </div>
+          <div>
+            <span class="meta-label">Address</span>
+            <span class="meta-value">
+              Institut de Mathématiques de Jussieu–Paris Rive Gauche<br>
+              4 place Jussieu, 75252 Paris Cedex 05
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="publications-section">
+      <h2>Publications</h2>
+
+      <!-- PUBLICATIONS:START -->
+      <div class="pub-group">
+        <h3>Submitted Preprints</h3>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2610.04527">The equality case in Godbersen's inequality and its generalizations</a></div>
+            <div class="pub-authors">Omer Friedland, Eli Putterman, and Maud Szusterman</div>
+            <div class="pub-venue">Preprint (2026)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://arxiv.org/abs/2610.04527">arXiv:2610.04527</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2608.08472">Sharp stability for the (B)-theorem</a></div>
+            <div class="pub-authors">Eli Putterman</div>
+            <div class="pub-venue">Preprint (2026)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://arxiv.org/abs/2608.08472">arXiv:2608.08472</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2503.06191">On the polar of Schneider's difference body</a></div>
+            <div class="pub-authors">Julián Haddad, Dylan Langharst, Galyna V. Livshyts, and Eli Putterman</div>
+            <div class="pub-venue">Preprint (2025)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://arxiv.org/abs/2503.06191">arXiv:2503.06191</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Refereed Journal Articles</h3>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.1090/proc/17428">On unbalanced difference bodies and Godbersen's conjecture</a></div>
+            <div class="pub-authors">Shiri Artstein-Avidan and Eli Putterman</div>
+            <div class="pub-venue"><em>Proceedings of the American Mathematical Society</em>, 153 (2025)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.1090/proc/17428">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2412.05308">arXiv:2412.05308</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2305.00479">On the $m$th-order weighted projection body operator and related inequalities</a></div>
+            <div class="pub-authors">Dylan Langharst, Eli Putterman, Michael Roysdon, and Deping Ye</div>
+            <div class="pub-venue"><em>Pure and Applied Functional Analysis</em>, 10(5):1323–1353 (2025)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://arxiv.org/abs/2305.00479">arXiv:2305.00479</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.1016/j.jfa.2024.110722">Higher-order $L^p$ isoperimetric and Sobolev inequalities</a></div>
+            <div class="pub-authors">Julián Haddad, Dylan Langharst, Eli Putterman, Michael Roysdon, and Deping Ye</div>
+            <div class="pub-venue"><em>Journal of Functional Analysis</em>, 288(2):110722 (2025)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.1016/j.jfa.2024.110722">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2305.17648">arXiv:2305.17648</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.1007/s00208-025-03271-x">Affine isoperimetric inequalities for higher-order projection and centroid bodies</a></div>
+            <div class="pub-authors">Julián Haddad, Dylan Langharst, Eli Putterman, Michael Roysdon, and Deping Ye</div>
+            <div class="pub-venue"><em>Mathematische Annalen</em>, 393 (2025)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.1007/s00208-025-03271-x">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2304.07859">arXiv:2304.07859</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.1512/iumj.2025.74.60124">Weighted Berwald's inequality</a></div>
+            <div class="pub-authors">Dylan Langharst and Eli Putterman</div>
+            <div class="pub-venue"><em>Indiana Univ. Math. J.</em>, 74 (2025)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.1512/iumj.2025.74.60124">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2210.04438">arXiv:2210.04438</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.5802/afst.1759">Spectral monotonicity under Gaussian convolution</a></div>
+            <div class="pub-authors">Bo'az Klartag and Eli Putterman</div>
+            <div class="pub-venue"><em>Annales de la Faculté des sciences de Toulouse: Mathématiques, Série 6</em>, 32(9):939–967 (2023)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.5802/afst.1759">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2107.09496">arXiv:2107.09496</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.1007/s44007-022-00031-0">Some new positions of maximal volume of convex bodies</a></div>
+            <div class="pub-authors">Shiri Artstein-Avidan and Eli Putterman</div>
+            <div class="pub-venue"><em>La Matematica</em>, 1(4):765–808 (2022)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.1007/s44007-022-00031-0">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2112.02525">arXiv:2112.02525</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://doi.org/10.1016/j.jfa.2021.108956">Equivalence of the local and global versions of the $L^p$-Brunn-Minkowski inequality</a></div>
+            <div class="pub-authors">Eli Putterman</div>
+            <div class="pub-venue"><em>Journal of Functional Analysis</em>, 280(9):108956 (2021)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://doi.org/10.1016/j.jfa.2021.108956">DOI</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/1909.03729">arXiv:1909.03729</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Conference Proceedings</h3>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://openreview.net/forum?id=4KV2xLeqPN">On the variance, admissibility, and stability of empirical risk minimization</a></div>
+            <div class="pub-authors">Gil Kur, Eli Putterman, and Alexander Rakhlin</div>
+            <div class="pub-venue"><em>Advances in Neural Information Processing Systems (NeurIPS)</em> (2023)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://openreview.net/forum?id=4KV2xLeqPN">OpenReview</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2305.18508">arXiv:2305.18508</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://proceedings.mlr.press/v178/kur22a.html">An Efficient Minimax Optimal Estimator For Multivariate Convex Regression</a></div>
+            <div class="pub-authors">Gil Kur and Eli Putterman</div>
+            <div class="pub-venue"><em>Proceedings of Thirty Fifth Conference on Learning Theory (COLT)</em> (2022)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://proceedings.mlr.press/v178/kur22a.html">PMLR</a>
+              <a class="pub-badge" href="https://arxiv.org/abs/2205.03368">arXiv:2205.03368</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Theses</h3>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://tau.primo.exlibrisgroup.com/permalink/972TAU_INST/5i0q6a/alma9934050578804146">Spectral methods in asymptotic geometric analysis</a></div>
+            <div class="pub-authors">Eli Putterman</div>
+            <div class="pub-venue">PhD thesis, Tel Aviv University (2026)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://tau.primo.exlibrisgroup.com/permalink/972TAU_INST/5i0q6a/alma9934050578804146">Repository</a>
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-title"><a href="https://tau.primo.exlibrisgroup.com/permalink/972TAU_INST/5i0q6a/alma9933213895704146">Local methods in convex geometry</a></div>
+            <div class="pub-authors">Eli Putterman</div>
+            <div class="pub-venue">MSc thesis, Tel Aviv University (2020)</div>
+            <div class="pub-links">
+              <a class="pub-badge" href="https://tau.primo.exlibrisgroup.com/permalink/972TAU_INST/5i0q6a/alma9933213895704146">Repository</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <!-- PUBLICATIONS:END -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Eli Putterman · IMJ-PRG</span>
+    <span>Last updated 2026</span>
+  </footer>
+
 </body>
-
 </html>
